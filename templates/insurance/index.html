@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+<head>
+  <title>GoSure: Your Confidence, Our Coverage</title>
+</head>
+
+<style>
+        .xyz{
+          margin-bottom: 0px;
+          background-image: url('{% static "image/family-insurence.jpg" %}');
+          background-size: cover;
+          background-repeat: no-repeat;
+          background-position: center;
+        }
+</style>
+<body>
+  {% include "insurance/navbar.html" %}
+<br>
+<section id="section-jumbotron" style="margin-bottom: 0px;" class="jumbotron jumbotron-fluid d-flex justify-content-center align-items-center xyz">
+  <div class="container text-center">
+      <div style="color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); padding: 50px 20px;">
+        <h1 style="font-size: 4.5rem; font-weight: bold; margin-bottom: 20px;">GoSure</h1>
+        <h3 style="font-size: 1.8rem; margin-bottom: 40px; font-style: italic;">Your Confidence, Our Coverage.</h3>
+      </div>
+    
+  </div>  
+</section>
+
+
+<div class="jumbotron" style="margin-top: 0px;margin-bottom: 0px;">
+
+  <p class="lead text-center"> “Whole life does two things for you: Protects your family and allows you to save for your future.”
+    </p>
+  
+  <p class="text-center">- Dinara</p>
+  
+</div>
+  {% include "insurance/footer.html" %}
+
+
+</body>
+
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Customer Portal - GoSure: Your Confidence, Our Coverage</title>
+
+  <style media="screen">
+    body {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      font-family: 'Arial', sans-serif;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+      color: white;
+      padding: 80px 0;
+      margin-top: 0px;
+      margin-bottom: 0px;
+      position: relative;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 2px, transparent 2px),
+        radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1) 2px, transparent 2px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .content-container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      margin: 20px 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .btn-gosure {
+      background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+      border: none;
+      border-radius: 25px;
+      padding: 15px 30px;
+      color: white;
+      font-weight: bold;
+      margin: 10px;
+      box-shadow: 0 5px 15px rgba(0,123,255,0.3);
+      transition: all 0.3s ease;
+    }
+
+    .btn-gosure:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,123,255,0.4);
+      color: white;
+    }
+
+    .icon-feature {
+      font-size: 3rem;
+      color: #007bff;
+      margin-bottom: 20px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  {% include "insurance/navbar.html" %}
+  
+  <div class="hero-section">
+    <div class="container content-container">
+      <div class="text-center">
+        <h1 class="display-3" style="font-weight: bold; margin-bottom: 20px;">Welcome to GoSure</h1>
+        <h3 style="font-style: italic; margin-bottom: 30px; opacity: 0.9;">Your Confidence, Our Coverage</h3>
+        <p style="font-size: 1.3rem; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+          Join thousands of families who trust GoSure for comprehensive insurance protection. 
+          Your security is our promise.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="margin-top: -50px; position: relative; z-index: 3;">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="feature-card text-center">
+          <div class="icon-feature">🛡️</div>
+          <h4 style="color: #007bff; margin-bottom: 15px;">Comprehensive Coverage</h4>
+          <p style="color: #666;">Protection for life, health, auto, and travel insurance needs.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card text-center">
+          <div class="icon-feature">⚡</div>
+          <h4 style="color: #007bff; margin-bottom: 15px;">Quick Claims</h4>
+          <p style="color: #666;">Fast and hassle-free claim processing for your peace of mind.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card text-center">
+          <div class="icon-feature">👥</div>
+          <h4 style="color: #007bff; margin-bottom: 15px;">24/7 Support</h4>
+          <p style="color: #666;">Our dedicated team is always here to help you when you need us.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container text-center" style="padding: 60px 0;">
+    <h2 style="color: #333; margin-bottom: 30px;">Ready to Get Started?</h2>
+    <p style="color: #666; font-size: 1.1rem; margin-bottom: 40px;">
+      Join the GoSure family today and experience confidence in your coverage.
+    </p>
+    <a class="btn btn-gosure btn-lg" href="customersignup" role="button">Create Your Account</a>
+    <a class="btn btn-outline-primary btn-lg" href="customerlogin" role="button" style="border-radius: 25px; padding: 15px 30px; margin: 10px;">Login to Account</a>
+  </div>
+ 
+  {% include "insurance/footer.html" %}
+</body>
+
+</html>

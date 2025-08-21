@@ -1,0 +1,483 @@
+{% extends 'insurance/adminbase.html' %}
+{% load widget_tweaks %}
+{% block content %}
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Admin Dashboard - GoSure</title>
+    
+    <style>
+      .dashboard-container {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        min-height: 100vh;
+        padding: 30px 0;
+      }
+
+      .dashboard-header {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        color: white;
+        padding: 40px 0;
+        border-radius: 20px;
+        margin: 0 20px 40px 20px;
+        box-shadow: 0 10px 30px rgba(0,123,255,0.3);
+        position: relative;
+      }
+
+      .dashboard-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+          radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 2px, transparent 2px),
+          radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1) 2px, transparent 2px);
+        background-size: 60px 60px;
+        pointer-events: none;
+      }
+
+      .dashboard-header-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .dashboard-title {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .brand-logo {
+        font-size: 3rem;
+        margin-right: 15px;
+      }
+
+      .dashboard-subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin: 0;
+        font-style: italic;
+      }
+
+      .admin-info {
+        text-align: right;
+      }
+
+      .stat-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        height: 100%;
+        border: none;
+        margin-bottom: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      }
+
+      .stat-card.primary {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        color: white;
+      }
+
+      .stat-card.success {
+        background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+        color: white;
+      }
+
+      .stat-card.warning {
+        background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+        color: #212529;
+      }
+
+      .stat-card.danger {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        color: white;
+      }
+
+      .stat-card.info {
+        background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+        color: white;
+      }
+
+      .stat-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .stat-icon {
+        font-size: 2.5rem;
+        margin-right: 15px;
+        opacity: 0.8;
+      }
+
+      .stat-number {
+        font-size: 3rem;
+        font-weight: bold;
+        margin: 0;
+      }
+
+      .stat-label {
+        font-size: 1.1rem;
+        margin: 5px 0 0 0;
+        opacity: 0.9;
+      }
+
+      .stat-link {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .stat-link:hover {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .management-section {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        margin: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      }
+
+      .section-title {
+        color: #333;
+        font-size: 1.8rem;
+        font-weight: bold;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      .quick-action-btn {
+        display: block;
+        background: white;
+        border: 2px solid #e9ecef;
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        text-decoration: none;
+        color: #333;
+        transition: all 0.3s ease;
+        margin-bottom: 15px;
+      }
+
+      .quick-action-btn:hover {
+        border-color: #007bff;
+        color: #007bff;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,123,255,0.2);
+      }
+
+      .action-icon {
+        font-size: 2.5rem;
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      .container-fluid {
+        padding: 0;
+      }
+
+      @media (max-width: 768px) {
+        .dashboard-title {
+          font-size: 2rem;
+        }
+        
+        .brand-logo {
+          font-size: 2.5rem;
+        }
+        
+        .admin-info {
+          text-align: center;
+          margin-top: 20px;
+        }
+      }
+    </style>
+</head>
+
+<div class="dashboard-container">
+  <!-- Dashboard Header -->
+  <div class="dashboard-header">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <div class="dashboard-header-content">
+            <h1 class="dashboard-title">
+              <span class="brand-logo">🛡️</span>
+              GoSure Admin Dashboard
+            </h1>
+            <p class="dashboard-subtitle">Your Confidence, Our Coverage - Administrative Control Panel</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="admin-info">
+            <h5>Welcome, Administrator!</h5>
+            <small style="opacity: 0.8;">System Management Portal</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistics Cards Row 1 -->
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card primary">
+          <a href="admin-view-customer" class="stat-link">
+            <div class="stat-header">
+              <i class="fas fa-users stat-icon"></i>
+            </div>
+            <h2 class="stat-number">{{total_user}}</h2>
+            <p class="stat-label">Total Registered Users</p>
+          </a>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card success">
+          <a href="admin-view-policy" class="stat-link">
+            <div class="stat-header">
+              <i class="fas fa-file-contract stat-icon"></i>
+            </div>
+            <h2 class="stat-number">{{total_policy}}</h2>
+            <p class="stat-label">Listed Policies</p>
+          </a>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card info">
+          <a href="admin-view-category" class="stat-link">
+            <div class="stat-header">
+              <i class="fas fa-list-alt stat-icon"></i>
+            </div>
+            <h2 class="stat-number">{{total_category}}</h2>
+            <p class="stat-label">Listed Categories</p>
+          </a>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card warning">
+          <a href="admin-question" class="stat-link">
+            <div class="stat-header">
+              <i class="fas fa-question-circle stat-icon"></i>
+            </div>
+            <h2 class="stat-number">{{total_question}}</h2>
+            <p class="stat-label">Customer Questions</p>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistics Cards Row 2 -->
+    <div class="row g-4 mt-3">
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card primary">
+          <a href="admin-view-policy-holder" class="stat-link">
+            <div class="stat-header">
+              <i class="fas fa-user-cog stat-icon"></i>
+            </div>
+            <h2 class="stat-number">{{total_policy_holder}}</h2>
+            <p class="stat-label">Policy Applications</p>
+          </a>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card success">
+          <a href="admin-view-approved-policy-holder" class="stat-link">
+            <div class="stat-header">
+              <i class="fas fa-user-check stat-icon"></i>
+            </div>
+            <h2 class="stat-number">{{approved_policy_holder}}</h2>
+            <p class="stat-label">Approved Policies</p>
+          </a>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card danger">
+          <a href="admin-view-disapproved-policy-holder" class="stat-link">
+            <div class="stat-header">
+              <i class="fas fa-user-times stat-icon"></i>
+            </div>
+            <h2 class="stat-number">{{disapproved_policy_holder}}</h2>
+            <p class="stat-label">Rejected Applications</p>
+          </a>
+        </div>
+      </div>
+      
+      <div class="col-lg-3 col-md-6">
+        <div class="stat-card warning">
+          <a href="admin-view-waiting-policy-holder" class="stat-link">
+            <div class="stat-header">
+              <i class="fas fa-user-clock stat-icon"></i>
+            </div>
+            <h2 class="stat-number">{{waiting_policy_holder}}</h2>
+            <p class="stat-label">Pending Approval</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions Section -->
+  <div class="management-section">
+    <div class="container">
+      <h2 class="section-title">
+        <i class="fas fa-bolt" style="color: #007bff; margin-right: 10px;"></i>
+        Quick Management Actions
+      </h2>
+      
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <a href="admin-add-policy" class="quick-action-btn">
+            <i class="fas fa-plus-circle action-icon" style="color: #28a745;"></i>
+            <strong>Add New Policy</strong>
+            <small class="d-block mt-2 text-muted">Create insurance policies</small>
+          </a>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+          <a href="admin-add-category" class="quick-action-btn">
+            <i class="fas fa-folder-plus action-icon" style="color: #17a2b8;"></i>
+            <strong>Add Category</strong>
+            <small class="d-block mt-2 text-muted">Manage policy categories</small>
+          </a>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+          <a href="admin-policy" class="quick-action-btn">
+            <i class="fas fa-cogs action-icon" style="color: #6f42c1;"></i>
+            <strong>Manage Policies</strong>
+            <small class="d-block mt-2 text-muted">Edit & update policies</small>
+          </a>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+          <a href="admin-category" class="quick-action-btn">
+            <i class="fas fa-tags action-icon" style="color: #fd7e14;"></i>
+            <strong>Manage Categories</strong>
+            <small class="d-block mt-2 text-muted">Organize policy types</small>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+    <div class="row">
+      <div class="col-md-4 col-xl-3">
+        <div class="card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"> <a href="admin-view-customer" style="text-decoration: none;color:white;">Total Registered User</a> </h6>
+            <h2 class="text-right"><i  class="fas fa-users f-left"></i><span>{{total_user}}</span></h2>
+            
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-4 col-xl-3">
+        <div class="card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"><a href="admin-view-policy" style="text-decoration: none;color:white;">Listed Policies</a> </h6>
+            <h2 class="text-right"><i class="fab fa-product-hunt f-left"></i><span>{{total_policy}}</span></h2>
+            
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-4 col-xl-3">
+        <div class="card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"><a href="admin-view-category" style="text-decoration: none;color:white;">Listed Categories</a></h6>
+           <h2 class="text-right"><i class="fas fa-list-alt f-left"></i><span>{{total_category}}</span></h2>
+            
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-4 col-xl-3">
+        <div class="card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"><a href="admin-question" style="text-decoration: none;color:white;">Total Question</a></h6>
+            <h2 class="text-right"><i class="fas fa-question-circle f-left"></i><span>{{total_question}}</span></h2>
+            
+          </div>
+        </div>
+      </div>
+
+      
+    </div>
+
+    <br>
+    <div class="row">
+      <div class="col-md-4 col-xl-3">
+        <div class="card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"> <a href="admin-view-policy-holder" style="text-decoration: none;color:white;">Total Applied Policy Holder</a> </h6>
+            <h2 class="text-right"><i class="fas fa-user-cog f-left"></i><span>{{total_policy_holder}}</span></h2>
+            
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-4 col-xl-3">
+        <div class="card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"><a href="admin-view-approved-policy-holder" style="text-decoration: none;color:white;">Approved Policy Holder</a> </h6>
+            <h2 class="text-right"><i class="fas fa-user-check f-left"></i><span>{{approved_policy_holder}}</span></h2>
+            
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-4 col-xl-3">
+        <div class="card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"><a href="admin-view-disapproved-policy-holder" style="text-decoration: none;color:white;">Disapproved Policy Holder</a></h6>
+           <h2 class="text-right"><i class="fas fa-user-times f-left"></i><span>{{disapproved_policy_holder}}</span></h2>
+            
+          </div>
+        </div>
+      </div>
+  
+      <div class="col-md-4 col-xl-3">
+        <div class="card bg-c-green order-card">
+          <div class="card-block">
+            <h6 class="m-b-20"><a href="admin-view-waiting-policy-holder" style="text-decoration: none;color:white;">Policy Holder Waiting For Approval</a></h6>
+            <h2 class="text-right"><i class="fas fa-user-clock f-left"></i><span>{{waiting_policy_holder}}</span></h2>
+            
+          </div>
+        </div>
+      </div>
+
+      
+    </div>
+
+  
+
+  </div>
+
+
+<br><br><br><br><br><br>
+
+<script src="http://netdna.bootstrapcdn.com/bootstrap/4.0.0-beta/js/bootstrap.min.js"></script>
+
+
+{% endblock content %}

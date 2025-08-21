@@ -1,0 +1,138 @@
+{% extends 'customer/customerbase.html' %}
+{% block content %}
+{%load static%}
+
+<head>
+  <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+  <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
+  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+
+  <style media="screen">
+    a:link {
+      text-decoration: none;
+    }
+
+    h6 {
+      text-align: center;
+    }
+
+    .row {
+      margin: 50px;
+    }
+    
+    .category-card {
+      margin-bottom: 20px;
+      transition: transform 0.3s ease;
+      border-radius: 10px;
+      border: 2px solid #e9ecef;
+    }
+    
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .category-card .card-body {
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .category-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: #4C51BF;
+    }
+    
+    .category-name {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    
+    .view-policies-btn {
+      background: linear-gradient(135deg, #4C51BF, #667eea);
+      border: none;
+      border-radius: 25px;
+      padding: 10px 25px;
+      color: white;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .view-policies-btn:hover {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      text-decoration: none;
+    }
+    
+    label #sidebar_btn {
+      z-index: 1;
+      color: #fff;
+      position: fixed;
+      cursor: pointer;
+      left: 300px;
+      padding-left: 60px;
+      margin-top:15px;
+      font-size: 20px;
+      transition: 0.5s;
+      transition-property: color;
+    }
+  </style>
+</head>
+
+<br><br>
+<div class="container">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="panel panel-primary">
+        <div class="panel-heading" style="background: linear-gradient(135deg, #4C51BF, #667eea); border: none;">
+          <h3 class="panel-title" style="text-align: center; color: white; font-weight: bold; padding: 10px;">
+            <i class="fas fa-list-alt"></i> Insurance Policy Categories
+          </h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    {% for category in categories %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card category-card">
+        <div class="card-body">
+          <div class="category-icon">
+            {% if 'life' in category.category_name|lower %}
+              <i class="fas fa-heartbeat"></i>
+            {% elif 'health' in category.category_name|lower %}
+              <i class="fas fa-hospital"></i>
+            {% elif 'motor' in category.category_name|lower or 'car' in category.category_name|lower %}
+              <i class="fas fa-car"></i>
+            {% elif 'travel' in category.category_name|lower %}
+              <i class="fas fa-plane"></i>
+            {% elif 'home' in category.category_name|lower %}
+              <i class="fas fa-home"></i>
+            {% else %}
+              <i class="fas fa-shield-alt"></i>
+            {% endif %}
+          </div>
+          <div class="category-name">{{ category.category_name }}</div>
+          <p class="text-muted">Created: {{ category.creation_date }}</p>
+          <a href="{% url 'category-policies' category.id %}" class="btn view-policies-btn">
+            <i class="fas fa-eye me-2"></i>View Policies
+          </a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-md-12">
+      <div class="alert alert-info text-center">
+        <h4><i class="fas fa-info-circle"></i> No Categories Available</h4>
+        <p>No insurance categories have been added yet. Please check back later.</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<br><br><br><br>
+{% endblock content %}

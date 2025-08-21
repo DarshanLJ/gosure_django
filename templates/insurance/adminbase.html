@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <title>GoSure Admin - Your Confidence, Our Coverage</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style media="screen">
+    a:link {
+      text-decoration: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+
+    header {
+      position: fixed;
+      background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+      padding: 15px 20px;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,123,255,0.3);
+    }
+
+    .left_area h3 {
+      color: #fff;
+      margin: 0px;
+      font-size: 28px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+    }
+
+    .left_area .logo-icon {
+      font-size: 2rem;
+      margin-right: 10px;
+    }
+
+    .left_area .tagline {
+      color: rgba(255,255,255,0.8);
+      font-size: 12px;
+      font-style: italic;
+      margin-left: 45px;
+      margin-top: -5px;
+    }
+
+    .logout_btn {
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.2);
+      text-decoration: none;
+      float: right;
+      margin-top: -35px;
+      margin-right: 40px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      transition: 0.3s;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .logout_btn:hover {
+      background: rgba(255,255,255,0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+      margin-top: 70px;
+      padding-top: 30px;
+      position: fixed;
+      left: 0;
+      width: 250px;
+      height: calc(100vh - 70px);
+      transition: 0.5s;
+      transition-property: left;
+      box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+    }
+
+    .sidebar .profile_section {
+      text-align: center;
+      padding: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 20px;
+    }
+
+    .sidebar .profile_image {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 3px solid #007bff;
+      padding: 3px;
+      background: white;
+    }
+
+    .sidebar h4 {
+      color: #fff;
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .sidebar .admin-role {
+      color: #007bff;
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+
+    .sidebar a {
+      color: rgba(255,255,255,0.9);
+      display: block;
+      width: 100%;
+      line-height: 50px;
+      text-decoration: none;
+      padding: 10px 40px;
+      box-sizing: border-box;
+      transition: 0.3s;
+      border-left: 3px solid transparent;
+      margin: 2px 0;
+    }
+
+    .sidebar a:hover {
+      background: rgba(0,123,255,0.2);
+      border-left: 3px solid #007bff;
+      color: #fff;
+      padding-left: 45px;
+    }
+
+    .sidebar a.active {
+      background: rgba(0,123,255,0.3);
+      border-left: 3px solid #007bff;
+      color: #fff;
+    }
+
+    .sidebar i {
+      padding-right: 15px;
+      font-size: 1.1rem;
+      width: 20px;
+      text-align: center;
+    }
+
+    label #sidebar_btn {
+      z-index: 1001;
+      color: #fff;
+      position: fixed;
+      cursor: pointer;
+      left: 270px;
+      font-size: 20px;
+      margin: 5px 0;
+      transition: 0.3s;
+      margin-top: 17px;
+      padding: 5px;
+      border-radius: 3px;
+    }
+
+    label #sidebar_btn:hover {
+      background: rgba(255,255,255,0.2);
+    }
+
+    #check:checked~.sidebar {
+      left: -190px;
+    }
+
+    #check:checked~.sidebar a span {
+      display: none;
+    }
+
+    #check:checked~.sidebar a {
+      font-size: 20px;
+      margin-left: 170px;
+      width: 80px;
+      text-align: center;
+      padding-left: 0;
+    }
+
+    #check:checked~.sidebar .profile_section {
+      display: none;
+    }
+
+    .content {
+      margin-left: 250px;
+      min-height: 100vh;
+      transition: 0.5s;
+      padding-top: 70px;
+    }
+
+    #check:checked~.content {
+      margin-left: 60px;
+    }
+
+    #check {
+      display: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .sidebar {
+        left: -250px;
+      }
+      
+      .content {
+        margin-left: 0;
+      }
+      
+      #check:checked~.sidebar {
+        left: 0;
+      }
+      
+      #check:checked~.content {
+        margin-left: 0;
+      }
+      
+      label #sidebar_btn {
+        left: 20px;
+      }
+      
+      .logout_btn {
+        margin-right: 80px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <input type="checkbox" id="check">
+  
+  <!--header area start-->
+  <header>
+    <label for="check">
+      <i class="fas fa-bars" id="sidebar_btn"></i>
+    </label>
+    <div class="left_area">
+      <h3>
+        <span class="logo-icon">🛡️</span>
+        GoSure
+      </h3>
+      <div class="tagline">Your Confidence, Our Coverage</div>
+    </div>
+    <div class="right_area">
+      <a href="/logout" class="logout_btn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </header>
+  <!--header area end-->
+  
+  <!--sidebar start-->
+  <div class="sidebar">
+    <div class="profile_section">
+      <img src="{% static "image/admin.png" %}" class="profile_image" alt="Admin Profile">
+      <h4>Administrator</h4>
+      <div class="admin-role">System Manager</div>
+    </div>
+
+    <a href="/admin-dashboard"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+    <a href="/admin-view-customer"><i class="fas fa-users"></i><span>Customers</span></a>
+    <a href="/admin-category"><i class="fas fa-tags"></i><span>Categories</span></a>
+    <a href="/admin-policy"><i class="fas fa-file-contract"></i><span>Policies</span></a>
+    <a href="/admin-question"><i class="fas fa-question-circle"></i><span>Questions</span></a>
+    <a href="/admin-view-policy-holder"><i class="fas fa-clipboard-list"></i><span>Applications</span></a>
+  </div>
+  <!--sidebar end-->
+
+  <!--content start-->
+  <div class="content">
+    {% block content %}
+    {% endblock content %}
+  </div>
+  <!--content end-->
+
+  <script>
+    // Add active class to current page
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentPath = window.location.pathname;
+      const sidebarLinks = document.querySelectorAll('.sidebar a');
+      
+      sidebarLinks.forEach(link => {
+        if (link.getAttribute('href') === currentPath) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+    .sidebar .profile_image {
+      width: 100px;
+      height: 100px;
+      border-radius: 100px;
+      margin-bottom: 10px;
+    }
+
+    .sidebar h4 {
+      color: #ccc;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+
+    .sidebar a {
+      color: #fff;
+      display: block;
+      width: 100%;
+      line-height: 60px;
+      text-decoration: none;
+      padding-left: 40px;
+      box-sizing: border-box;
+      transition: 0.5s;
+
+    }
+
+    .sidebar a:hover {
+      background: #19B3D3;
+    }
+
+    .sidebar i {
+      padding-right: 10px;
+    }
+
+    label #sidebar_btn {
+      z-index: 1;
+      color: #fff;
+      position: fixed;
+      cursor: pointer;
+      left: 300px;
+      padding-left: 30px;
+      font-size: 20px;
+      margin: 5px 0;
+      transition: 0.5s;
+      transition-property: color;
+      margin-top: 17px;
+    }
+
+    label #sidebar_btn:hover {
+      color: #19B3D3;
+    }
+
+    #check:checked~.sidebar {
+      left: -190px;
+    }
+
+    #check:checked~.sidebar a span {
+      display: none;
+    }
+
+    #check:checked~.sidebar a {
+      font-size: 20px;
+      margin-left: 170px;
+      width: 80px;
+    }
+
+    .content {
+      margin-left: 250px;
+      background: url(background.png) no-repeat;
+      background-position: center;
+      background-size: cover;
+      height: 100vh;
+      transition: 0.5s;
+    }
+
+    #check:checked~.content {
+      margin-left: 60px;
+    }
+
+    #check {
+      display: none;
+    }
+  </style>
+
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+
+
+</head>
+
+<body>
+
+  <input type="checkbox" id="check">
+  <!--header area start-->
+  <header style="padding-top: 0px;">
+    <label for="check">
+      <i class="fas fa-bars" id="sidebar_btn"></i>
+    </label>
+    <div class="left_area">
+      <h3>GoSure</h3>
+    </div>
+    <div class="right_area">
+      <a href="/logout" class="logout_btn">Logout</a>
+    </div>
+  </header>
+  <!--header area end-->
+  <!--sidebar start-->
+  <div class="sidebar" style="
+    margin-top: 50px;
+">
+    <center>
+
+      <img src="{% static "image/admin.png" %}" class="profile_image" alt="">
+      <h4>Admin</h4>
+
+    </center>
+
+    <a href="/admin-dashboard"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+    <a href="/admin-view-customer"><i class="fas fa-users"></i><span>Customer</span></a>
+    <a href="/admin-category"><i class="fas fa-list-alt"></i><span>Category</span></a>
+    <a href="/admin-policy"><i class="fab fa-product-hunt"></i><span>Policy</span></a>
+    <a href="/admin-question"><i class="fas fa-question-circle"></i><span>Questions</span></a>
+    
+
+
+  </div>
+  <!--sidebar end-->
+
+</body>
+</html>

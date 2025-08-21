@@ -1,0 +1,158 @@
+{% extends 'customer/customerbase.html' %}
+{% block content %}
+{%load static%}
+
+<head>
+  <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+  <script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
+  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+
+  <style media="screen">
+    a:link {
+      text-decoration: none;
+    }
+
+    h6 {
+      text-align: center;
+    }
+
+    .row {
+      margin: 50px;
+    }
+    
+    .category-header {
+      background: linear-gradient(135deg, #4C51BF, #667eea);
+      color: white;
+      padding: 20px;
+      border-radius: 10px 10px 0 0;
+      margin-bottom: 0;
+    }
+    
+    .back-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      border-radius: 20px;
+      padding: 8px 20px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      color: white;
+      text-decoration: none;
+    }
+    
+    .policy-table {
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .apply-btn {
+      background: linear-gradient(135deg, #28a745, #20c997);
+      border: none;
+      border-radius: 20px;
+      padding: 8px 20px;
+      color: white;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .apply-btn:hover {
+      background: linear-gradient(135deg, #20c997, #17a2b8);
+      color: white;
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    
+    label #sidebar_btn {
+      z-index: 1;
+      color: #fff;
+      position: fixed;
+      cursor: pointer;
+      left: 300px;
+      padding-left: 60px;
+      margin-top:15px;
+      font-size: 20px;
+      transition: 0.5s;
+      transition-property: color;
+    }
+  </style>
+</head>
+
+<br><br>
+<div class="container">
+  <div class="panel panel-primary policy-table">
+    <div class="category-header">
+      <div class="row">
+        <div class="col-md-6">
+          <h3 style="margin: 0;">
+            <i class="fas fa-shield-alt"></i> {{ category.category_name }} Policies
+          </h3>
+          <p style="margin: 5px 0 0 0; opacity: 0.9;">Browse and apply for {{ category.category_name|lower }} insurance policies</p>
+        </div>
+        <div class="col-md-6 text-right">
+          <a href="{% url 'view-categories' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Categories
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    {% if policies %}
+    <table class="table table-hover" id="dev-table">
+      <thead style="background-color: #f8f9fa;">
+        <tr>
+          <th>Serial No.</th>
+          <th>Policy Name</th>
+          <th>Sum Assurance</th>
+          <th>Premium</th>
+          <th>Tenure</th>
+          <th>Creation Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for policy in policies %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>
+            <strong>{{ policy.policy_name }}</strong>
+          </td>
+          <td>
+            <span class="text-success">
+              <i class="fas fa-rupee-sign"></i> {{ policy.sum_assurance|floatformat:0 }}
+            </span>
+          </td>
+          <td>
+            <span class="text-primary">
+              <i class="fas fa-rupee-sign"></i> {{ policy.premium|floatformat:0 }}/month
+            </span>
+          </td>
+          <td>{{ policy.tenure }} years</td>
+          <td>{{ policy.creation_date }}</td>
+          <td>
+            <a class="btn apply-btn btn-sm" href="{% url 'apply' policy.id %}">
+              <i class="fas fa-check"></i> Apply Now
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="panel-body">
+      <div class="alert alert-warning text-center">
+        <h4><i class="fas fa-exclamation-triangle"></i> No Policies Available</h4>
+        <p>No policies are currently available for the <strong>{{ category.category_name }}</strong> category.</p>
+        <a href="{% url 'view-categories' %}" class="btn btn-primary">
+          <i class="fas fa-arrow-left"></i> Browse Other Categories
+        </a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<br><br><br><br>
+{% endblock content %}
